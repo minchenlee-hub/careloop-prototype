@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCare } from '../stores/care'
+import type { Species } from '../types'
 import Icon from '../components/Icon.vue'
 import RecordRow from '../components/RecordRow.vue'
 
@@ -10,6 +11,17 @@ const router = useRouter()
 
 const pending = computed(() => care.petRecords.some(r => r.status === '待就醫'))
 const careDays = computed(() => care.logs.length)
+
+// 依物種給首頁 Hero 卡片不同的底圖（只換底圖，不改配色）。未提供者維持原本漸層。
+const SPECIES_BG: Partial<Record<Species, string>> = {
+  cat: '/hero-cat.png',
+  dog: '/hero-dog.png',
+  rabbit: '/hero-rabbit.png',
+  rodent: '/hero-rodent.jpg',
+  bird: '/hero-bird.jpg',
+  other: '/hero-other.jpg',
+}
+const heroBg = computed(() => SPECIES_BG[care.pet.species] ?? '')
 
 // 屬性標籤（對應參考圖的 chips，內容換成毛孩照護資訊）
 const chips = computed(() => [
@@ -23,9 +35,9 @@ const chips = computed(() => [
 
 <template>
   <div class="stack home">
-    <!-- Hero：大頭像 + 狀態徽章 + 名字 + 描述 -->
-    <section class="hero">
-      <svg class="doodle" viewBox="0 0 160 60" fill="none" aria-hidden="true">
+    <!-- Hero：大頭像 + 狀態徽章 + 名字；依物種可換底圖 -->
+    <section class="hero" :class="{ 'has-bg': heroBg }" :style="heroBg ? { backgroundImage: `url('${heroBg}')` } : {}">
+      <svg v-if="!heroBg" class="doodle" viewBox="0 0 160 60" fill="none" aria-hidden="true">
         <path d="M8 44 Q 24 20 40 40 T 74 36 T 108 34" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
         <path d="M120 16 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="currentColor" stroke="none" />
       </svg>
@@ -106,6 +118,7 @@ const chips = computed(() => [
   background: linear-gradient(160deg, #fff 0%, var(--brand-100) 55%, var(--brand-200) 100%);
   box-shadow: var(--shadow);
 }
+.hero.has-bg { background-size: cover; background-position: center; background-repeat: no-repeat; }
 .doodle { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 120px; height: 42px; color: var(--brand-300); opacity: .5; pointer-events: none; }
 
 .badges-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; }

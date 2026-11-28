@@ -68,6 +68,10 @@ function resetDemo() {
         </button>
 
         <p v-if="!shownPets.length" class="muted empty">這個分類還沒有毛孩。</p>
+
+        <button class="btn btn-soft add" @click="router.push('/new')">
+          <Icon name="add" :size="20" /> 新增毛孩
+        </button>
       </div>
 
       <div class="rail">
@@ -86,10 +90,6 @@ function resetDemo() {
         </button>
       </div>
     </div>
-
-    <button v-if="care.pets.length" class="btn btn-soft add" @click="router.push('/new')">
-      <Icon name="add" :size="20" /> 新增毛孩
-    </button>
 
     <footer class="demo-bar">
       <span>{{ AI_MODE === 'mock' ? 'Demo 模式・AI 回應為模擬資料' : '連線 AI 模式' }}</span>
