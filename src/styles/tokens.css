@@ -1,0 +1,47 @@
+/* CareLoop 設計變數：Mindy 可直接在這裡微調色碼 */
+:root {
+  /* 品牌：花磚青色系 */
+  --brand-50: #e9f1ef;
+  --brand-100: #d7e7e3;
+  --brand-200: #bcd8d2;
+  --brand-300: #7fb3ab;
+  --brand-600: #2f7f78;   /* 花磚青：品牌深色 */
+
+  /* 品牌主色：花磚青（連結、分頁、強調文字／圖示） */
+  --primary: #2f7f78;
+  --primary-hover: #276a64;
+  --primary-soft: #dcebe8;
+
+  /* 行動按鈕：磚紅 */
+  --action: #c8553d;
+  --action-hover: #b1472f;
+
+  /* 點綴色 */
+  --accent-yellow: #e2b13c;   /* 芥末黃 */
+  --accent-pink: #c8553d;     /* 沿用磚紅 */
+
+  /* 中性色：暖色調（米白 → 墨色） */
+  --neutral-0: #ffffff;
+  --neutral-50: #f6f0e4;      /* 米白 */
+  --neutral-100: #ece4d4;
+  --neutral-300: #d8cdb8;
+  --neutral-500: #8c8577;
+  --neutral-700: #52493f;
+  --neutral-900: #2e2a26;     /* 墨色 */
+
+  /* 分流燈號：維持語意色（紅／黃／綠），不隨品牌色改 */
+  --red: #b42318;
+  --red-soft: #fee4e2;
+  --amber: #92400e;
+  --amber-soft: #fef0c7;
+  --green: #0f766e;
+  --green-soft: #d5f5ef;
+
+  /* 參照卡片式排版：更大圓角、柔和浮起陰影 */
+  --radius-lg: 28px;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --shadow: 0 2px 8px rgba(46, 42, 38, 0.08), 0 14px 30px rgba(46, 42, 38, 0.12);
+  --shadow-soft: 0 6px 20px rgba(46, 42, 38, 0.10);
+  --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}

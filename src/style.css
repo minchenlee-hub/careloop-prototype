@@ -1,0 +1,61 @@
+@import './styles/tokens.css';
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  color: var(--neutral-900);
+  background: var(--neutral-100);
+  background-attachment: fixed;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+#app { min-height: 100vh; display: flex; justify-content: center; }
+
+h1, h2, h3 { margin: 0; line-height: 1.35; }
+p { margin: 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: none; border-radius: var(--radius); padding: 12px 20px;
+  font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.btn-primary { background: var(--action); color: #fff; width: 100%; }
+.btn-primary:hover { background: var(--action-hover); }
+.btn-primary:disabled { background: var(--neutral-300); color: var(--neutral-700); cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-small { padding: 6px 14px; font-size: 14px; }
+
+.card {
+  background: var(--neutral-0); border-radius: var(--radius);
+  padding: 16px; box-shadow: var(--shadow);
+}
+.card-medical { background: var(--neutral-50); border: 1px solid var(--neutral-100); box-shadow: none; }
+.section-title { font-size: 13px; font-weight: 600; color: var(--neutral-500); letter-spacing: .04em; margin-bottom: 8px; }
+.muted { color: var(--neutral-500); font-size: 14px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; align-items: center; gap: 8px; }
+.spacer { flex: 1; }
+.tag {
+  display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px;
+  background: var(--brand-100); color: var(--brand-600); font-weight: 600;
+}
+textarea, select,
+input[type="text"], input[type="number"], input[type="password"], input[type="email"], input[type="date"] {
+  font: inherit; width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+  border: 1px solid var(--neutral-300); background: #fff; color: var(--neutral-900);
+}
+select { appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--neutral-500) 50%), linear-gradient(135deg, var(--neutral-500) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+textarea:focus, input:focus, select:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
+/* 讓瀏覽器自動填入（尤其密碼欄）維持白底，不被灰色高亮蓋掉 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  -webkit-text-fill-color: var(--neutral-900);
+  caret-color: var(--neutral-900);
+  transition: background-color 9999s ease-in-out 0s;
+}
+ul.clean { list-style: none; padding: 0; margin: 0; }
