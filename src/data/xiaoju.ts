@@ -31,8 +31,9 @@ export const duoduo: Pet = {
 /** 登入後預設帶入的毛孩清單（示範資料） */
 export const seedPets: Pet[] = [xiaoju, duoduo]
 
-export const sampleOwnerOpening =
-  '小橘這一週好像一直喝水，水碗很快就空了，飯也吃得比較少，昨天吐了一次。'
+/** 問診示範描述：依目前毛孩名字帶入 */
+export const sampleOpening = (name: string) =>
+  `${name}這一週好像一直喝水，水碗很快就空了，飯也吃得比較少，昨天吐了一次。`
 
 export const defaultVetOrder: VetOrder = {
   vetName: '王醫師（示範）',

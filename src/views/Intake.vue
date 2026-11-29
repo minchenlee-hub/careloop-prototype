@@ -2,7 +2,7 @@
 import { nextTick, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCare } from '../stores/care'
-import { sampleOwnerOpening } from '../data/xiaoju'
+import { sampleOpening } from '../data/xiaoju'
 import AiLoading from '../components/AiLoading.vue'
 import Icon from '../components/Icon.vue'
 
@@ -35,7 +35,7 @@ function onEnter(e: KeyboardEvent) {
 }
 
 function useSample() {
-  if (!care.chat.some(m => m.role === 'owner')) draft.value = sampleOwnerOpening
+  if (!care.chat.some(m => m.role === 'owner')) draft.value = sampleOpening(care.pet.name)
 }
 
 async function onFile(e: Event) {

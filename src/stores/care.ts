@@ -3,7 +3,7 @@ import { ai } from '../services/ai'
 import { runTriageRules, RED_ADVICE } from '../rules/triage'
 import { dailyKcal, transitionSchedule } from '../rules/nutrition'
 import { checkIntake } from '../rules/anomaly'
-import { seedPets, defaultVetOrder, seedLogs } from '../data/xiaoju'
+import { defaultVetOrder, seedLogs } from '../data/xiaoju'
 import type { ChatMessage, DailyLog, PlainOrder, TriageResult, VetOrder, VisitSummary, Light, Pet, VisitRecord } from '../types'
 
 const STORAGE_KEY = 'careloop-demo-v1'
@@ -90,10 +90,10 @@ const FALLBACK_FLOW: Flow = seedFlow('')
 
 const initial = (): State => ({
   user: null,
-  pets: structuredClone(seedPets),
+  pets: [],
   activePetId: null,
   records: [],
-  flows: Object.fromEntries(seedPets.map(p => [p.id, seedFlow(p.id)])),
+  flows: {},
   loading: null,
 })
 
@@ -360,11 +360,13 @@ export const useCare = defineStore('care', {
 
     startIntake() {
       const f = this.flow
-      if (f.chat.length) return
-      f.chat.push({
-        role: 'ai',
-        text: `嗨，我會幫你把${this.pet.name}的狀況整理成給獸醫看的摘要。請用你自己的話描述，最近哪裡怪怪的？`,
-      })
+      const opening = `嗨，我會幫你把${this.pet.name}的狀況整理成給獸醫看的摘要。請用你自己的話描述，最近哪裡怪怪的？`
+      if (f.chat.length === 0) {
+        f.chat.push({ role: 'ai', text: opening })
+      } else if (f.chat.length === 1 && f.chat[0].role === 'ai') {
+        // 對話尚未開始；若毛孩中途改名，更新開場白為最新名字
+        f.chat[0].text = opening
+      }
     },
     async sendOwnerMessage(text: string) {
       this.flow.chat.push({ role: 'owner', text })
