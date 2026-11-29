@@ -17,6 +17,6 @@
   color: var(--neutral-700);
   font-size: 13px; /* 內文 15px 的 87% */
   line-height: 1.6;
-  border-left: 3px solid var(--neutral-500);
+  border: 1px dashed var(--neutral-300);
 }
 </style>

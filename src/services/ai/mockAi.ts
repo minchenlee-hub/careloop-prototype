@@ -4,24 +4,24 @@ import type { VisitSummary } from '../../types'
 /** 模擬 AI 回應延遲，讓 Demo 看起來像真實呼叫 */
 const think = (ms = 900) => new Promise(r => setTimeout(r, ms))
 
-/** 依「飼主提到的症狀」挑選相關追問（非固定順序，命中才問） */
+/** 依「飼主提到的症狀」挑選相關追問（非固定順序，命中才問；一次只問一題） */
 const SYMPTOM_QS: { test: RegExp; ask: (name: string) => string }[] = [
-  { test: /喝水|飲水|口渴|水碗/, ask: n => `${n}的喝水量大概增加多少？會不會一直守在水盆旁邊？上廁所的尿量或次數有跟著變多嗎？` },
-  { test: /食慾|食量|沒胃口|厭食|不吃|吃.{0,4}少|飯.{0,3}少/, ask: n => `${n}現在大概吃平常的幾成？是完全不碰，還是聞一聞就走開？最近有換過飼料或零食嗎？` },
-  { test: /嘔吐|吐了|吐出|想吐|反胃/, ask: () => '吐出來的是食物、毛球，還是液體（透明／黃色／帶血）？一天吐幾次、跟吃飯有沒有關係？方便的話可以拍照上傳。' },
-  { test: /拉肚子|腹瀉|軟便|稀便|水便/, ask: n => `${n}的便便是軟便、水便，還是帶黏液或血絲？一天幾次？精神和食慾有受影響嗎？` },
-  { test: /血尿|尿不出|頻尿|排尿|亂尿|尿量/, ask: n => `${n}上廁所會不會用力、叫、或一直進出貓砂盆／尿盆？尿量是變多還是變少？有沒有看到血？` },
-  { test: /精神|沒精神|趴|懶|虛弱|嗜睡|躲/, ask: n => `${n}的精神和活動力跟平常比怎麼樣？會不會躲起來、叫牠反應變慢，或不太想動？` },
-  { test: /咳嗽|咳/, ask: n => `${n}的咳嗽像乾咳還是有痰？什麼時候比較明顯（運動後、夜裡）？有沒有合併呼吸變快？` },
-  { test: /呼吸|喘/, ask: n => `${n}呼吸時肚子起伏會不會很用力、張嘴喘、或舌頭發紫？安靜休息時一分鐘大概幾次？` },
-  { test: /跛|瘸|走路|後腳|前腳|關節|一拐/, ask: n => `是哪一隻腳、什麼時候開始的？${n}完全不敢踩，還是只是比較小心？摸患部會不會痛？` },
-  { test: /抓癢|皮膚|掉毛|脫毛|紅疹|搔|抓到/, ask: n => `${n}主要抓哪些部位？皮膚有沒有紅、結痂、脫毛或異味？最近有在用除蚤或洗劑嗎？` },
-  { test: /發燒|體溫|燙|發熱/, ask: n => `有量到體溫嗎（貓狗正常約 38–39°C）？${n}摸起來耳朵或腳掌是不是特別燙、有沒有發抖？` },
-  { test: /腫|硬塊|腫塊|長包/, ask: n => `腫塊在哪個部位、大概多大、硬的還是軟的？多久前發現的？會不會移動或讓${n}不舒服？方便可拍照。` },
-  { test: /流鼻水|鼻涕|打噴嚏/, ask: n => `${n}的鼻水是透明還是黃綠色？打噴嚏頻繁嗎？有沒有合併眼睛分泌物或食慾變差？` },
-  { test: /眼睛|眼屎|流淚|結膜|瞇眼/, ask: n => `${n}的眼睛分泌物是透明、黃綠色還是帶血？會不會一直瞇眼、揉眼或怕光？是單眼還是雙眼？` },
-  { test: /抽搐|癲癇|發抖|顫抖|痙攣/, ask: n => `發作時${n}意識清楚嗎？持續多久、多久發作一次？結束後會不會虛弱或走路不穩？方便的話可以錄影。` },
-  { test: /變瘦|消瘦|瘦了/, ask: n => `${n}體重下降大概多久了？這段時間食量是變多、正常，還是變少？` },
+  { test: /喝水|飲水|口渴|水碗/, ask: n => `${n}的喝水量大概增加多少？` },
+  { test: /食慾|食量|沒胃口|厭食|不吃|吃.{0,4}少|飯.{0,3}少/, ask: n => `${n}現在大概吃平常的幾成？` },
+  { test: /嘔吐|吐了|吐出|想吐|反胃/, ask: () => '吐出來的是食物、毛球，還是液體？' },
+  { test: /拉肚子|腹瀉|軟便|稀便|水便/, ask: n => `${n}的便便是軟便、水便，還是帶黏液或血絲？` },
+  { test: /血尿|尿不出|頻尿|排尿|亂尿|尿量/, ask: n => `${n}上廁所會不會用力，或一直進出貓砂盆／尿盆？` },
+  { test: /精神|沒精神|趴|懶|虛弱|嗜睡|躲/, ask: n => `${n}的精神和活動力跟平常比怎麼樣？` },
+  { test: /咳嗽|咳/, ask: n => `${n}的咳嗽像乾咳還是有痰？` },
+  { test: /呼吸|喘/, ask: n => `${n}安靜休息時呼吸會不會很用力或張嘴喘？` },
+  { test: /跛|瘸|走路|後腳|前腳|關節|一拐/, ask: n => `${n}是哪一隻腳不舒服，什麼時候開始的？` },
+  { test: /抓癢|皮膚|掉毛|脫毛|紅疹|搔|抓到/, ask: n => `${n}主要抓哪些部位？` },
+  { test: /發燒|體溫|燙|發熱/, ask: n => `有量到${n}的體溫嗎？大概幾度？` },
+  { test: /腫|硬塊|腫塊|長包/, ask: () => `腫塊在哪個部位、大概多大？` },
+  { test: /流鼻水|鼻涕|打噴嚏/, ask: n => `${n}的鼻水是透明還是黃綠色？` },
+  { test: /眼睛|眼屎|流淚|結膜|瞇眼/, ask: n => `${n}的眼睛分泌物是透明、黃綠色還是帶血？` },
+  { test: /抽搐|癲癇|發抖|顫抖|痙攣/, ask: n => `發作時${n}意識清楚嗎？` },
+  { test: /變瘦|消瘦|瘦了/, ask: n => `${n}體重下降大概多久了？` },
 ]
 
 export const mockAi: AiService = {
@@ -49,8 +49,8 @@ export const mockAi: AiService = {
     // 2) 通用補充：沒提到時間就問持續時間；最後問整體狀況收尾
     const generalQs: string[] = []
     if (!/天|週|禮拜|星期|多久|突然|開始|昨|今|前天|一陣子/.test(ownerText))
-      generalQs.push(`這些狀況大概持續多久了？是突然開始，還是慢慢變明顯？`)
-    generalQs.push(`除了上面提到的，${pet.name}整體的精神、食慾和上廁所還正常嗎？`)
+      generalQs.push(`這些狀況大概持續多久了？`)
+    generalQs.push(`除了上面提到的，${pet.name}整體精神和食慾還正常嗎？`)
 
     // 挑第一個「還沒問過」的題目；問滿 4 題追問就收尾
     const next = [...symptomQs, ...generalQs].find(q => !asked.has(q))
@@ -120,9 +120,72 @@ export const mockAi: AiService = {
         ? `飼主主述：${clip(ownerMsgs.join('；'), 120)}`
         : `飼主描述${pet.name}近期出現異常狀況。`
 
-    const timeline = ownerMsgs.length
-      ? ownerMsgs.map(t => ({ when: timeOf(t), what: clip(t) }))
+    // 把每則飼主回覆對應到前一則 AI 的提問，摘要才看得出在回答什麼
+    const ownerTurns: { question: string; answer: string }[] = []
+    for (let i = 0; i < chat.length; i++) {
+      const m = chat[i]
+      if (m.role !== 'owner' || !m.text?.trim() || m.photoUrl) continue
+      let question = ''
+      for (let j = i - 1; j >= 0; j--) {
+        if (chat[j].role === 'ai' && chat[j].text?.trim()) { question = chat[j].text.trim(); break }
+      }
+      ownerTurns.push({ question, answer: m.text.trim() })
+    }
+
+    // 把「提問＋回覆」依追問主題整理成乾淨短句，例如「目前喝水量：50cc」
+    // 去掉答案開頭的概數／增減詞，讓數值與描述乾淨呈現
+    const strip = (s: string) => s.trim().replace(/^(大約|大概|約|差不多|增加了?|減少了?|多了|少了|變成|是)/, '').trim()
+    const digest = (q: string, a: string): string => {
+      const answer = strip(a)
+      if (/喝水量|飲水量|喝水.*多少|水.*(喝|喝了|增加).*多少/.test(q)) return `目前喝水量：${answer}`
+      if (/吃.*平常|食量.*幾成|吃.*幾成/.test(q)) return `現在飲食約平常的${answer.replace(/^吃/, '')}`
+      if (/吐出來的是|嘔吐物|吐.*(食物|毛球|液體)/.test(q)) return `吐出${answer}的現象`
+      if (/便便|糞便|大便|軟便|水便/.test(q)) return `排便狀況：${answer}`
+      if (/上廁所|排尿|貓砂盆|尿盆/.test(q)) return `排尿狀況：${answer}`
+      if (/精神.*(活動力|平常)/.test(q)) return `目前精神：${answer}`
+      if (/整體.*(精神|食慾|還正常)/.test(q))
+        return /^(精神|食慾|活力|活動力|都|全部|整體)/.test(answer) ? `目前${answer}` : `整體狀況：${answer}`
+      if (/咳嗽/.test(q)) return `咳嗽狀況：${answer}`
+      if (/呼吸|喘/.test(q)) return `呼吸狀況：${answer}`
+      if (/體溫|幾度/.test(q)) return `目前體溫：${answer}`
+      if (/哪.*腳|哪一?隻腳/.test(q)) return `不適部位：${answer}`
+      if (/抓.*部位|哪些部位|部位/.test(q)) return `患部：${answer}`
+      if (/鼻水|鼻涕/.test(q)) return `鼻部分泌物：${answer}`
+      if (/眼睛|分泌物/.test(q)) return `眼部分泌物：${answer}`
+      if (/多久/.test(q)) return `已持續：${answer}`
+      return clip(answer)
+    }
+
+    // 第一句（主述）不寫提問，後續回覆整理成 AI 彙整後的內容
+    const rawTimeline = ownerTurns.length
+      ? ownerTurns.map(({ question, answer }, idx) => ({
+          when: timeOf(answer),
+          what: idx === 0 || !question ? clip(answer) : digest(question, answer),
+        }))
       : [{ when: '問診時提到', what: `飼主描述${pet.name}近期狀況` }]
+
+    const timelineMap = new Map<string, string[]>()
+    const timelineOrder: string[] = []
+    for (const item of rawTimeline) {
+      if (!timelineMap.has(item.when)) {
+        timelineMap.set(item.when, [])
+        timelineOrder.push(item.when)
+      }
+      timelineMap.get(item.when)!.push(item.what)
+    }
+    // 每個回答內容以句點結束
+    const endPeriod = (s: string) => (/[。．.！!？?…；;]$/.test(s.trim()) ? s.trim() : s.trim() + '。')
+    const grouped = timelineOrder.map(when => ({
+      when,
+      what: endPeriod([...new Set(timelineMap.get(when)!)].join('、')),
+    }))
+    // 問診提到多筆時間線時，合成一筆顯示；每個回答各自換行
+    const timeline = grouped.length > 1
+      ? [{
+          when: [...new Set(grouped.map(g => g.when))].join('、'),
+          what: grouped.map(g => g.what).join('\n'),
+        }]
+      : grouped
 
     const dietAndMeds = [`主食：${pet.currentFood.name}`]
     dietAndMeds.push(/換飼料|換食|新飼料|換零食|換過|改吃/.test(allText) ? '飼主提到近期有更換飲食，請向醫師確認' : '近期未更換飼料或零食')

@@ -296,10 +296,23 @@ export const useCare = defineStore('care', {
       if (picked.length < 2) return
       const rank: Record<Light, number> = { red: 3, amber: 2, green: 1 }
       const light = picked.map(p => p.summary.triageLight).sort((a, b) => rank[b] - rank[a])[0]
+      const timelineMap = new Map<string, string[]>()
+      const timelineOrder: string[] = []
+      for (const item of picked.flatMap(p => p.summary.timeline)) {
+        if (!timelineMap.has(item.when)) {
+          timelineMap.set(item.when, [])
+          timelineOrder.push(item.when)
+        }
+        timelineMap.get(item.when)!.push(item.what)
+      }
+      const timeline = timelineOrder.map(when => ({
+        when,
+        what: [...new Set(timelineMap.get(when)!)].join('、'),
+      }))
       const merged: VisitSummary = {
         createdAt: new Date().toISOString(),
         chiefComplaint: picked.map(p => p.summary.chiefComplaint).filter(Boolean).join('；'),
-        timeline: picked.flatMap(p => p.summary.timeline),
+        timeline,
         dietAndMeds: [...new Set(picked.flatMap(p => p.summary.dietAndMeds))],
         photoNotes: picked.flatMap(p => p.summary.photoNotes),
         questionsForVet: [...new Set(picked.flatMap(p => p.summary.questionsForVet))],

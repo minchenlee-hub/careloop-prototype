@@ -47,7 +47,7 @@ function save() {
       <ol class="timeline">
         <li v-for="(t, i) in summary.timeline" :key="i">
           <span class="when">{{ t.when }}</span>
-          <span>{{ t.what }}</span>
+          <span class="what">{{ t.what }}</span>
         </li>
       </ol>
     </section>
@@ -104,6 +104,7 @@ ul { margin: 0; padding-left: 20px; }
   border-radius: 50%; background: var(--brand-300);
 }
 .when { font-size: 13px; font-weight: 600; color: var(--brand-600); }
+.what { white-space: pre-line; }
 .foot { font-size: 12px; }
 .nomargin { margin: 0; }
 .small { font-size: 13px; }
