@@ -112,12 +112,18 @@ function goBack() {
 .topbar {
   position: sticky; top: 0; z-index: 5;
   display: flex; align-items: center; gap: 10px;
-  padding: 14px 16px; background: var(--brand-200);
+  padding: 14px 16px;
+  /* 淺淺的白色腳印 + 花磚青漸層底 */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='72' viewBox='0 0 170 72'%3E%3Cg fill='%23ffffff'%3E%3Cg transform='translate(16,11) rotate(-14)' opacity='.30'%3E%3Cellipse cx='20' cy='26' rx='8' ry='6.4'/%3E%3Cellipse cx='9' cy='16' rx='2.9' ry='3.9'/%3E%3Cellipse cx='16' cy='11' rx='3.1' ry='4.3'/%3E%3Cellipse cx='24' cy='11' rx='3.1' ry='4.3'/%3E%3Cellipse cx='31' cy='16' rx='2.9' ry='3.9'/%3E%3C/g%3E%3Cg transform='translate(112,32) rotate(16) scale(.78)' opacity='.20'%3E%3Cellipse cx='20' cy='26' rx='8' ry='6.4'/%3E%3Cellipse cx='9' cy='16' rx='2.9' ry='3.9'/%3E%3Cellipse cx='16' cy='11' rx='3.1' ry='4.3'/%3E%3Cellipse cx='24' cy='11' rx='3.1' ry='4.3'/%3E%3Cellipse cx='31' cy='16' rx='2.9' ry='3.9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right center / 170px 72px no-repeat,
+    linear-gradient(135deg, var(--brand-200), var(--brand-300));
 }
 .topbar.greeting {
   position: sticky; top: 0; z-index: 5;
-  background: rgba(246, 240, 228, 0.9);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  /* 花磚青漸層底 + 淺淺的白色腳印（與子頁一致） */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='90' viewBox='0 0 150 90'%3E%3Cg fill='%23ffffff'%3E%3Cg transform='translate(14,20) rotate(-14)' opacity='.30'%3E%3Cellipse cx='20' cy='26' rx='8' ry='6.4'/%3E%3Cellipse cx='9' cy='16' rx='2.9' ry='3.9'/%3E%3Cellipse cx='16' cy='11' rx='3.1' ry='4.3'/%3E%3Cellipse cx='24' cy='11' rx='3.1' ry='4.3'/%3E%3Cellipse cx='31' cy='16' rx='2.9' ry='3.9'/%3E%3C/g%3E%3Cg transform='translate(90,44) rotate(16) scale(.8)' opacity='.20'%3E%3Cellipse cx='20' cy='26' rx='8' ry='6.4'/%3E%3Cellipse cx='9' cy='16' rx='2.9' ry='3.9'/%3E%3Cellipse cx='16' cy='11' rx='3.1' ry='4.3'/%3E%3Cellipse cx='24' cy='11' rx='3.1' ry='4.3'/%3E%3Cellipse cx='31' cy='16' rx='2.9' ry='3.9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right 8px center / 150px 90px no-repeat,
+    linear-gradient(135deg, var(--brand-200), var(--brand-300));
   padding: 14px 18px 10px; flex-direction: column; align-items: stretch; gap: 0;
 }
 .g-row { display: flex; align-items: center; justify-content: space-between; }
@@ -134,9 +140,9 @@ function goBack() {
 .pet-switch .mini img { width: 28px; height: 28px; object-fit: cover; }
 .pet-switch .pname { font-size: 15px; }
 .pet-switch .icon:last-child { color: var(--neutral-500); }
-.greet { display: flex; flex-direction: column; }
+.greet { display: flex; flex-direction: row; align-items: baseline; gap: 8px; }
 .hello { font-size: 22px; font-weight: 800; color: var(--neutral-900); }
-.date { font-size: 13px; color: var(--neutral-500); }
+.date { font-size: 13px; color: var(--neutral-700); }
 .streak {
   display: inline-flex; align-items: center; gap: 4px;
   font-size: 14px; font-weight: 700; color: var(--brand-600);

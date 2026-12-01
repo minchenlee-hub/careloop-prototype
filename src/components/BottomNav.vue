@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import Icon from './Icon.vue'
+import homeIcon from '../assets/nav/home.svg'
+import careIcon from '../assets/nav/care.svg'
+import recordsIcon from '../assets/nav/records.svg'
+import petsIcon from '../assets/nav/pets.svg'
 
 const route = useRoute()
 const router = useRouter()
@@ -17,10 +20,10 @@ const active = computed(() => {
 })
 
 const tabs = [
-  { key: 'home', label: '首頁', icon: 'home', to: '/' },
-  { key: 'care', label: '照護', icon: 'medical_services', to: '/plan' },
-  { key: 'records', label: '紀錄', icon: 'history', to: '/records' },
-  { key: 'pets', label: '毛孩', icon: 'pets', to: '/pets' },
+  { key: 'home', label: '首頁', icon: homeIcon, to: '/' },
+  { key: 'care', label: '照護', icon: careIcon, to: '/plan' },
+  { key: 'records', label: '紀錄', icon: recordsIcon, to: '/records' },
+  { key: 'pets', label: '毛孩', icon: petsIcon, to: '/pets' },
 ]
 </script>
 
@@ -31,7 +34,7 @@ const tabs = [
       class="tab" :class="{ on: active === t.key }"
       @click="router.push(t.to)"
     >
-      <Icon :name="t.icon" :size="24" :fill="active === t.key" />
+      <span class="ico"><img :src="t.icon" :alt="t.label" /></span>
       <span>{{ t.label }}</span>
     </button>
   </nav>
@@ -49,5 +52,11 @@ const tabs = [
   border: none; background: none; cursor: pointer; font: inherit; font-size: 11px;
   color: var(--neutral-500); padding: 4px 0;
 }
+.ico {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: transparent; transition: background .18s ease;
+}
+.ico img { width: 24px; height: 24px; display: block; }
 .tab.on { color: var(--primary); font-weight: 700; }
+.tab.on .ico { background: var(--amber-soft); }
 </style>
