@@ -19,11 +19,11 @@ async function call<T>(task: keyof AiService, payload: unknown): Promise<T> {
 
 export const liveAi: AiService = {
   classifySpecies: (text) => call('classifySpecies', { text }),
+  identifyFromPhoto: (photoDataUrl) => call('identifyFromPhoto', { photoDataUrl }),
   nextQuestion: (pet, chat) => call('nextQuestion', { pet, chat }),
   describePhoto: (pet, photoName) => call('describePhoto', { pet, photoName }),
-  explainTriage: (pet, light, matched) => call('explainTriage', { pet, light, matched }),
   buildSummary: (pet, chat, triage) => call('buildSummary', { pet, chat, triage }),
   rewriteOrder: (pet, order) => call('rewriteOrder', { pet, order }),
-  careTip: (pet, day, order) => call('careTip', { pet, day, order }),
+  careTip: (pet, day, order, logs) => call('careTip', { pet, day, order, logs }),
   buildRecheckSummary: (pet, order, logs) => call('buildRecheckSummary', { pet, order, logs }),
 }

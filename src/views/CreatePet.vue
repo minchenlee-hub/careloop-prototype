@@ -5,7 +5,7 @@ import { useCare } from '../stores/care'
 import { ai } from '../services/ai'
 import { xiaoju } from '../data/xiaoju'
 import Icon from '../components/Icon.vue'
-import type { Pet } from '../types'
+import type { Pet, Species } from '../types'
 
 const care = useCare()
 const route = useRoute()
@@ -30,15 +30,19 @@ const form = reactive({
   photo: '' as string,
 })
 
-// 品種下拉（依物種分組）；送出時由 AI 依選到的品種判物種
-const BREED_GROUPS = [
-  { label: '貓', items: ['米克斯貓', '橘貓', '美國短毛貓', '英國短毛貓', '布偶貓', '波斯貓', '緬因貓'] },
-  { label: '犬', items: ['米克斯犬', '柴犬', '柯基', '貴賓犬', '黃金獵犬', '拉布拉多', '博美', '臘腸犬'] },
-  { label: '鼠', items: ['黃金鼠', '天竺鼠', '倉鼠', '龍貓'] },
-  { label: '兔', items: ['垂耳兔', '道奇兔', '獅子兔'] },
-  { label: '鳥', items: ['虎皮鸚鵡', '玄鳳鸚鵡', '文鳥'] },
+// 品種下拉（依物種分組）；分組本身就代表物種，選到清單品種即可直接對應物種
+const BREED_GROUPS: { label: string; species: Species; items: string[] }[] = [
+  { label: '貓', species: 'cat', items: ['米克斯貓', '橘貓', '美國短毛貓', '英國短毛貓', '布偶貓', '波斯貓', '緬因貓'] },
+  { label: '犬', species: 'dog', items: ['米克斯犬', '柴犬', '柯基', '貴賓犬', '黃金獵犬', '拉布拉多', '博美', '臘腸犬'] },
+  { label: '鼠', species: 'rodent', items: ['黃金鼠', '天竺鼠', '倉鼠', '龍貓'] },
+  { label: '兔', species: 'rabbit', items: ['垂耳兔', '道奇兔', '獅子兔'] },
+  { label: '鳥', species: 'bird', items: ['虎皮鸚鵡', '玄鳳鸚鵡', '文鳥'] },
 ]
 const allBreeds = BREED_GROUPS.flatMap(g => g.items)
+// 已知品種 → 物種對照：從清單選到的品種不需呼叫 AI
+const breedToSpecies = new Map<string, Species>(
+  BREED_GROUPS.flatMap(g => g.items.map(b => [b, g.species] as const)),
+)
 const effectiveBreed = () => (form.breed === '__other__' ? form.breedOther.trim() : form.breed)
 
 /** 把選到的照片縮圖成較小的 data URL，方便存進 localStorage */
@@ -112,9 +116,21 @@ function fillDemo() {
 async function submit() {
   if (!canSubmit.value || saving.value) return
   saving.value = true
-  const breed = effectiveBreed()
-  // 由 AI 依選到的品種判斷物種分類
-  const species = await ai.classifySpecies(breed || form.name)
+  let breed = effectiveBreed()
+  // 品種與物種判斷：
+  // 1) 從清單選到的已知品種 → 直接用分組物種（不呼叫 AI）
+  // 2) 「其他」自行輸入的品種文字 → 用文字判物種
+  // 3) 沒選品種但有上傳照片 → 由 AI 依照片辨識品種＋物種（例如「虎斑貓」＋貓）
+  // 4) 都沒有 → 未分類（null），不用名字猜
+  let species: Species | null = null
+  if (breedToSpecies.has(form.breed)) {
+    species = breedToSpecies.get(form.breed)!
+  } else if (breed) {
+    species = await ai.classifySpecies(breed)
+  } else if (form.photo) {
+    const identity = await ai.identifyFromPhoto(form.photo)
+    if (identity) { breed = identity.breed; species = identity.species }
+  }
   const pet: Omit<Pet, 'id'> = {
     name: form.name.trim(),
     species,
@@ -173,7 +189,7 @@ async function submit() {
       <label v-if="form.breed === '__other__'">自行輸入品種
         <input v-model="form.breedOther" type="text" placeholder="例如：米克斯橘貓" />
       </label>
-      <p class="muted hint">選好品種後，送出時 AI 會自動判斷物種分類（貓／犬／鼠…）。</p>
+      <p class="muted hint">沒選品種也沒關係：有上傳照片時，送出後 AI 會依照片辨識品種（例如虎斑貓）與物種；都沒有則先列為未分類。</p>
       <div class="grid">
         <label>年齡（歲）<input v-model.number="form.ageYears" type="number" min="0" placeholder="13" /></label>
         <label><span class="lbl"><span class="req">*</span> 體重(kg)</span><input v-model.number="form.weightKg" type="number" step="0.1" min="0" placeholder="4.2" /></label>

@@ -21,7 +21,7 @@ const SPECIES_BG: Partial<Record<Species, string>> = {
   bird: '/hero-bird.jpg',
   other: '/hero-other.jpg',
 }
-const heroBg = computed(() => SPECIES_BG[care.pet.species] ?? '')
+const heroBg = computed(() => (care.pet.species ? SPECIES_BG[care.pet.species] ?? '' : ''))
 
 // 屬性標籤（對應參考圖的 chips，內容換成毛孩照護資訊）
 const chips = computed(() => [

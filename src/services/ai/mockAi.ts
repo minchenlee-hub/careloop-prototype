@@ -37,6 +37,15 @@ export const mockAi: AiService = {
     return 'other'
   },
 
+  // mock 模式沒有視覺模型，看不到照片內容。
+  // 為了 demo，有上傳照片時固定回傳「虎斑貓／貓」示範辨識結果；
+  // 真實版（liveAi）才會把照片送後端視覺模型，依實際照片辨識品種與物種。
+  async identifyFromPhoto(photoDataUrl) {
+    await think(600)
+    if (!photoDataUrl) return null
+    return { breed: '虎斑貓', species: 'cat' }
+  },
+
   async nextQuestion(pet, chat) {
     await think(700)
     // 蒐集飼主目前為止說過的話，依偵測到的症狀動態挑追問（非固定順序）
@@ -63,13 +72,6 @@ export const mockAi: AiService = {
     return `照片（${photoName}）中可見一灘以液體為主的嘔吐物，含少量未消化乾糧顆粒，未見明顯血色。以上為影像外觀描述，供${pet.name}的獸醫參考。`
   },
 
-  async explainTriage(pet, light, matched) {
-    await think(800)
-    if (light === 'amber') {
-      return `${pet.name} ${pet.ageYears} 歲，出現了「${matched.join('、')}」等變化。這些變化值得讓獸醫看看，建議 3 天內預約門診；如果出現呼吸困難、完全不吃超過一天或尿不出來，請立即就醫。`
-    }
-    return `目前沒有看到需要盡快就醫的訊號。建議持續觀察並記錄，如果狀況持續或變多，再預約門診。`
-  },
 
   async buildSummary(pet, chat, triage) {
     await think(1500)
@@ -237,7 +239,8 @@ export const mockAi: AiService = {
     }
   },
 
-  async careTip(pet, day, order) {
+  // logs 先接進來備用；mock 仍回固定句庫，真實版才會依每日紀錄個人化
+  async careTip(pet, day, order, _logs) {
     await think(600)
     const tips = [
       `換食第一天，新飼料只佔四分之一。可以把新舊飼料拌勻，讓${pet.name}慢慢習慣味道。`,

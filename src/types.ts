@@ -15,7 +15,8 @@ export const speciesLabel: Record<Species, string> = {
 export interface Pet {
   id: string
   name: string
-  species: Species
+  /** 物種分類；無品種也無照片可判時為 null（未分類） */
+  species: Species | null
   breed: string
   ageYears: number
   sex: string

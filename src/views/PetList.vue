@@ -61,7 +61,7 @@ function resetDemo() {
             </span>
             <span class="badges">
               <span v-if="pendingOf(p.id)" class="badge alert" title="有待就醫紀錄"><Icon name="priority_high" :size="15" /></span>
-              <span class="badge kind">{{ speciesLabel[p.species] }}</span>
+              <span class="badge kind">{{ p.species ? speciesLabel[p.species] : '未分類' }}</span>
             </span>
           </div>
           <span class="chev"><Icon name="chevron_right" :size="20" /></span>

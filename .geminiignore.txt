@@ -1,0 +1,52 @@
+# 相依套件與虛擬環境（最耗 Token）
+node_modules/
+.pnp/
+.venv/
+venv/
+__pycache__/
+*.pyc
+vendor/
+
+# 套件鎖定檔（動輒數萬行，AI 通常不需要讀）
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+poetry.lock
+
+# 建置產物與快取
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+.turbo/
+coverage/
+
+# 版本控制、系統與編輯器設定
+.git/
+.DS_Store
+.vscode/
+.idea/
+
+# 圖片、影音、壓縮檔與大型資料檔
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ico
+*.mp4
+*.mov
+*.pdf
+*.zip
+*.tar.gz
+*.sqlite
+*.db
+*.csv
+*.log
+
+# 環境變數與金鑰（避免意外送出機密資訊）
+.env
+.env.*

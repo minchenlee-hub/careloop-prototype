@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useCare } from './stores/care'
 import Icon from './components/Icon.vue'
 import BottomNav from './components/BottomNav.vue'
+import EmptyPet from './components/EmptyPet.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -15,8 +16,14 @@ const onScroll = () => { scrolled.value = window.scrollY > 24 }
 onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 const isVet = computed(() => route.meta.role === '獸醫')
-const isHome = computed(() => route.name === 'profile')
 const authFull = computed(() => route.meta.authFull === true)
+
+// 毛孩相關頁面（非導引／非紀錄清單以外的功能頁都需要毛孩）
+const ONBOARDING = ['login', 'signup', 'signup-email', 'pets', 'create', 'edit']
+const petScoped = computed(() => !!route.name && !ONBOARDING.includes(route.name as string))
+// 已登入但還沒有任何毛孩，且進入毛孩相關頁 → 顯示空狀態而非真正內容
+const showEmpty = computed(() => !!care.user && !authFull.value && petScoped.value && !care.pets.length)
+const isHome = computed(() => route.name === 'profile' && !showEmpty.value)
 const showNav = computed(() => !!care.user && !authFull.value)
 const canGoBack = computed(() => !isHome.value && route.name !== 'login')
 
@@ -95,7 +102,8 @@ function goBack() {
     </header>
 
     <main class="content" :class="{ bare: authFull }">
-      <RouterView />
+      <EmptyPet v-if="showEmpty" />
+      <RouterView v-else />
     </main>
 
     <BottomNav v-if="showNav" />

@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ai } from '../services/ai'
-import { runTriageRules, RED_ADVICE } from '../rules/triage'
+import { runTriageRules, RED_ADVICE, triageAdvice } from '../rules/triage'
 import { dailyKcal, transitionSchedule } from '../rules/nutrition'
 import { checkIntake } from '../rules/anomaly'
 import { defaultVetOrder, seedLogs } from '../data/xiaoju'
@@ -412,12 +412,10 @@ export const useCare = defineStore('care', {
       const f = this.flow
       const all = f.chat.filter(m => m.role === 'owner').map(m => m.text).join('\n')
       const rule = runTriageRules(all)
-      let advice = RED_ADVICE
-      if (rule.light !== 'red') {
-        this.loading = 'AI 正在說明分流結果…'
-        advice = await ai.explainTriage(this.pet, rule.light, rule.matched)
-        this.loading = null
-      }
+      // 分流燈號與說明都由規則產生（不經 AI）；紅燈用固定急診建議
+      const advice = rule.light === 'red'
+        ? RED_ADVICE
+        : triageAdvice(this.pet.name, this.pet.ageYears, rule.light, rule.matched)
       f.triage = { ...rule, advice }
       f.intakeDone = true
       this.persist()

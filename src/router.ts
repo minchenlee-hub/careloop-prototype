@@ -10,7 +10,7 @@ export const steps = [
   { path: '/vet', name: 'vet', title: '輸入醫囑', role: '飼主', component: () => import('./views/VetView.vue') },
   { path: '/order', name: 'order', title: '醫囑白話版', role: '飼主', component: () => import('./views/OrderPlain.vue') },
   { path: '/plan', name: 'plan', title: '照護計畫', role: '飼主', component: () => import('./views/CarePlan.vue') },
-  { path: '/followup', name: 'followup', title: '追蹤與回診', role: '飼主', component: () => import('./views/FollowUp.vue') },
+  { path: '/followup', name: 'followup', title: '每日紀錄', role: '飼主', component: () => import('./views/FollowUp.vue') },
 ] as const
 
 /** 進入閉環前的導引畫面：登入帳號 → 毛孩清單 → 建立毛孩檔案 */
@@ -47,9 +47,7 @@ router.beforeEach((to) => {
   // 清單、建檔、編輯頁在登入後一律可進入
   if (to.name === 'pets' || to.name === 'create' || to.name === 'edit') return true
   // 針對毛孩的頁面需要已選定一隻；若還沒選就自動選第一隻（可再用切換鈕更換）
-  if (!care.hasActivePet) {
-    if (care.pets.length) care.selectPet(care.pets[0].id)
-    else return { name: 'pets' }
-  }
+  // 若帳號還沒有任何毛孩，仍允許進入，由畫面顯示「尚未新增毛孩」空狀態（避免看起來像壞掉）
+  if (!care.hasActivePet && care.pets.length) care.selectPet(care.pets[0].id)
   return true
 })

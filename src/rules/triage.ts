@@ -38,3 +38,14 @@ export function runTriageRules(allOwnerText: string): TriageRuleResult {
 
 export const RED_ADVICE =
   '這些狀況可能很緊急。請立即聯繫動物醫院或前往急診，不要等待線上整理完成。'
+
+/**
+ * 黃／綠燈的白話說明（固定模板，不經 AI）。
+ * 分流是高風險判斷，燈號與說明都由可審核的規則產生；紅燈另用 RED_ADVICE。
+ */
+export function triageAdvice(petName: string, ageYears: number, light: Light, matched: string[]): string {
+  if (light === 'amber') {
+    return `${petName} ${ageYears} 歲，出現了「${matched.join('、')}」等變化。這些變化值得讓獸醫看看，建議 3 天內預約門診；如果出現呼吸困難、完全不吃超過一天或尿不出來，請立即就醫。`
+  }
+  return `目前沒有看到需要盡快就醫的訊號。建議持續觀察並記錄，如果狀況持續或變多，再預約門診。`
+}

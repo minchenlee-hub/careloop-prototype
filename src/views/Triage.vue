@@ -26,7 +26,7 @@ async function toSummary() {
         <ul v-if="care.triage.matched.length"><li v-for="m in care.triage.matched" :key="m">{{ m }}</li></ul>
         <p v-else class="muted">沒有偵測到需要特別留意的變化。</p>
         <p class="advice">{{ care.triage.advice }}</p>
-        <p class="muted src">{{ care.triage.light === 'red' ? '紅燈由系統的緊急症狀清單判斷。' : '燈號由系統規則判斷，說明文字由 AI 產生。' }}</p>
+        <p class="muted src">{{ care.triage.light === 'red' ? '紅燈由系統的緊急症狀清單判斷。' : '燈號與說明皆由系統規則判斷。' }}</p>
       </section>
 
       <template v-if="care.triage.light === 'red'">
